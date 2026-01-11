@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Nana Yentumey</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="./styles/main.css">
+        <link rel="stylesheet" href="./styles/theme-switcher.css">
+    </head>
+
+    <script>
+  fetch("https://vvwwl8x1gh.execute-api.us-east-1.amazonaws.com/visits")
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById("visit-count").textContent = data.visits;
+    })
+    .catch(() => {
+      document.getElementById("visit-count").textContent = "—";
+    });
+    </script>
+
+    <body>
+        <p>Site visits: <span id="visit-count">Loading...</span></p>
+        <div id="container--main">
+
+            <section id="wrapper--hero" class="section--page">
+                <img id="profile-pic" src="./assets/images/profile_pic.jpg" alt="Nana Yentumey Profile Picture">
+
+                <div>
+                    <h1 id="user-name">Nana Yentumey</h1>
+                    <p id="bio">Computer Science Major @ University of Ghana | AWS Certified Cloud Practitioner | Aspiring Cloud Security Engineer.</p>
+                    <p id="email">Email:<a href="mailto:nana.esseney@gmail.com"> nana.esseney@gmail.com</a></p>
+                </div>  
+            </section>
+
+            <section class="section--page">
+        
+                <div id="socials--list">
+                    <a href="" target="_blank">+233 551 475 112</a>
+                    <a href="https://www.linkedin.com/in/nana-k-yentumey/" target="_blank">Linkedin</a>
+                    <a href="https://github.com/Nana-K-Yentumey" target="_blank">Github</a>
+                    <a href="./assets/nana_yentumey_cv.pdf" target="_blank">Download Resume</a>
+                </div>
+            </section>
+
+            <section class="prof-sum">
+                <h2>Professional Summary</h2>
+                <p>I'm a motivated Computer Science undergraduate with strong interests in cloud engineering and cybersecurity, and a natural aptitude for problem-solving as well as a deep passion for technology. I'm eager to apply technical knowledge, analytical thinking, and creativity to real-world challenges while contributing meaningfully to innovative engineering teams and committing to continuous learning and personal improvement.</p>
+          </section>
+
+          <div class="line-break"></div>
+
+          <section id="work-history-wrapper" class="section--page">
+                <h2>Education</h2>
+
+                <div class="line-break"></div>
+
+                <div class="card--work-history">
+                    <strong>🎓 Bachelor of Science in Computer Science (In Progress)</strong>
+                    <ul>
+                        <li>4th Year, Single Major </li>
+                        <li>University of Ghana, Legon. </li>
+                        <li>2023 – Present</li>
+                        <li>Expected Graduation: 2026 </li>
+                    </ul>
+                </div>
+
+                <div class="line-break"></div>
+
+               <div class="card--work-history">
+                    <strong>🎓 High School Diploma </strong>
+                    <ul>
+                        <li>General Science </li>
+                        <li>Presbyterian Boys’ Senior High School, Legon </li>
+                        <li>2019-2022</li>
+    
+                    </ul>
+                </div>
+
+                <div class="line-break"></div>
+
+
+            </section>
+
+
+
+            <section class="section--page">
+                <h2>Technical Skills</h2>
+                <ul id="qualifications--list">
+                    <li>> Cloud platforms & architecture: AWS (EC2, S3, VPC, IAM) </li>
+                    <li>> Cloud security fundamentals: IAM, least privilege, MFA, Shared Responsibility Model</li>
+                    <li>> Networking & infrastructure: VPC design, security groups, NACLs</li>
+                    <li>> Monitoring & Logging: CloudTrail, CloudWatch</li>
+                    <li>> Data Protection: Encryption at rest & in transit, AWS KMS</li>
+                    <li>> Operating systems & scripting: Linux, Bash, Python  </li>
+                    <li>> Version control & DevOps: Git, GitHub, CI/CD concepts</li>
+                    <li>> Web development: HTML, CSS, JavaScript, React</li>
+                    <li>> Database management: SQL, NoSQL basics</li>
+                    <li>> Mobile development: React Native</li>
+                    <li>> APIs & integration: REST APIs</li>
+                </ul>
+
+            </section>
+
+            <section class="section--page">
+                <h2>Tech stack</h2>
+
+                <div id="wrapper--techstack__items">
+                    <div class="card--techstack"><span>Amazon Web Services (EC2, S3, RDS, Lambda, API Gateway, etc)</span></div>
+                    <div class="card--techstack"><span>Linux, Bash/Python</span></div>
+                    <div class="card--techstack"><span>Git & GitHub, CI/CD concepts</span></div>
+                    <div class="card--techstack"><span>Security Groups, NACLs, VPC design</span></div>
+                    <div class="card--techstack"><span>IAM roles & policies, MFA, least-privilege access</span></div>
+                    <div class="card--techstack"><span>Encryption at rest & in transit, AWS KMS</span></div>
+                    <div class="card--techstack"><span>CloudTrail, CloudWatch</span></div>
+                    <div class="card--techstack"><span>Networking fundamentals (DNS, TCP/IP, HTTP/S, VPNs)</span></div>
+                    <div class="card--techstack"><span>Shared Responsibility Model, OWASP Top 10 (awareness)</span></div>
+                </div>
+            </section>
+
+            <section id="work-history-wrapper" class="section--page">
+                <h2>Work History</h2>
+
+                <div class="line-break"></div>
+
+                <div class="card--work-history">
+                    <strong>QuiverTech | Programming and Video Editing Intern (March 2025 - May 2025)</strong>
+                    <p>3/2025 - 5/2025</p>
+                    <ul>
+                        <li>Assisted in developing and debugging web applications, improving Ul responsiveness and functionality and edited videos using DaVinci Resolve, handling colour grading, audio syncing, visual eƯects. </li>
+                        <li>Collaborated with teams on content creation and software projects, meeting deadlines and feedback requirements and organized project files and documentation to support efficient workflows and version control.</li>
+                        <li>Onboarded and trained customers (Webinars & Conferences)</li>
+                        <li>Managed a small team of developers in the expansion of the LIMS system</li>
+                    </ul>
+                </div>
+
+                <div class="line-break"></div>
+
+                <div class="card--work-history">
+                    <strong>Regina Truu | Part-Time Virtual Assistant</strong>
+                    <p>9/2024 - 2/2025</p>
+                    <ul>
+                        <li>Managed emails, calendars, and scheduling for the client, ensuring timely communication and organization and handled data entry, research, and report preparation with accuracy and efficiency. </li>
+                        <li>Coordinated meetings, travel plans, and task reminders to support daily operations and maintained confidentiality while managing sensitive information and client records.</li>
+                    </ul>
+                </div>
+
+                <div class="line-break"></div>
+
+                <div class="card--work-history">
+                    <strong>Quetzal Tech | Full-stack Software Developer and Team Lead</strong>
+                    <p>10/2023 - 8/2024</p>
+                    <ul>
+                        <li>Led a front-end team to build a responsive web app with React/S, ensuring code quality and scalability. And collaborated with designers and backend teams to deliver seamless UI/UX.</li>
+                        <li>Spear-headed the development of a Java based navigation desktop app for students at the University of Ghana</li>
+                        <li>Managed sprints, delegated tasks, and conducted code reviews to boost productivity by an invaluable amount while fostering a strong, collaborative team culture.</li>
+                    </ul>
+                </div>
+
+                <div class="line-break"></div>
+
+
+            </section>
+
+            <section class="section--page">
+                <h2>VALUES & PERSONAL ATTRIBUTES</h2>
+
+                <div id="wrapper--techstack__items">
+                    <div class="card--techstack"><span>Passionate about leveraging technology for meaningful impact </span></div>
+                    <div class="card--techstack"><span>Strong dedication to learning and continuous improvement </span></div>
+                    <div class="card--techstack"><span>Effective team player and client-focused approach to delivering results</span></div>
+                    <div class="card--techstack"><span>Analytical and detail-oriented mindset </span></div>
+                </div>
+            </section>
+
+       
+        </div>
+        <div id="theme-switcher">
+            <div class="theme" id="theme-light" data-theme="light"></div>
+            <div class="theme" id="theme-dark" data-theme="dark"></div>
+        </div>
+    </body>
+    <script src="js/theme-switcher.js"></script>
+</html>
+
+
