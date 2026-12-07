@@ -1,189 +1,342 @@
-
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <title>Nana Yentumey</title>
-        <meta name="description" content="">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="stylesheet" href="./styles/main.css">
-        <link rel="stylesheet" href="./styles/theme-switcher.css">
-    </head>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Nana Yentumey | Software Engineer</title>
+    <meta name="description" content="Nana Yentumey: software engineer in Accra, Ghana, focused on backend, cloud and security engineering. AWS Certified Cloud Practitioner.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#120e24">
+    <meta property="og:title" content="Nana Yentumey | Software Engineer">
+    <meta property="og:description" content="Backend, cloud and security engineering. Java, Python, AWS.">
+    <meta property="og:image" content="./assets/images/nana_sprite_share.png">
+    <link rel="icon" href="./assets/images/nana_sprite_icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
 
-    <script>
-  fetch("https://vvwwl8x1gh.execute-api.us-east-1.amazonaws.com/visits")
-    .then(res => res.json())
-    .then(data => {
-      document.getElementById("visit-count").textContent = data.visits;
-    })
-    .catch(() => {
-      document.getElementById("visit-count").textContent = "—";
-    });
-    </script>
+<!-- ========== TOP HUD ========== -->
+<header class="hud">
+    <a href="#start" class="hud__name">NANA</a>
+    <div class="hud__right">
+        <span class="hud__score" title="Site visits, counted by my AWS Lambda + DynamoDB visitor counter">
+            <span class="hud__label">VISITS</span> <span id="visit-count">000000</span>
+        </span>
+        <span class="hud__level">LV <span id="level-now">1</span>/<span id="level-max">7</span></span>
+    </div>
+    <div class="hud__progress" aria-hidden="true"><span id="progress-bar"></span></div>
+</header>
 
-    <body>
-        <p>Site visits: <span id="visit-count">Loading...</span></p>
-        <div id="container--main">
+<main>
 
-            <section id="wrapper--hero" class="section--page">
-                <img id="profile-pic" src="./assets/images/profile_pic.JPG" alt="Nana Yentumey Profile Picture">
+<!-- ========== LEVEL 1: START ========== -->
+<section id="start" class="stage stage--purple" data-level="1">
+    <div class="wrap hero">
+        <h1 class="hero__title reveal">
+            <span class="cream">HEY, I'M</span>
+            <span class="green">NANA</span>
+        </h1>
+        <p class="hero__class reveal">SOFTWARE ENGINEER</p>
+        <p class="hero__intro reveal">I build backend services in Java and Python, serverless systems on AWS, and network security tooling. Based in Accra, Ghana.</p>
 
-                <div>
-                    <h1 id="user-name">Nana Yentumey</h1>
-                    <p id="bio">Computer Science Major @ University of Ghana | AWS Certified Cloud Practitioner | Aspiring Cloud Security Engineer.</p>
-                    <p id="email">Email:<a href="mailto:nana.esseney@gmail.com"> nana.esseney@gmail.com</a></p>
-                </div>  
-            </section>
+        <div class="hero__actions reveal">
+            <a href="#builds" class="btn btn--green">▶ VIEW PROJECTS</a>
+            <a href="#contact" class="btn btn--outline">GET IN TOUCH</a>
+        </div>
 
-            <section class="section--page">
-        
-                <div id="socials--list">
-                    <a href="" target="_blank">+233 551 475 112</a>
-                    <a href="https://www.linkedin.com/in/nana-k-yentumey/" target="_blank">Linkedin</a>
-                    <a href="https://github.com/Nana-K-Yentumey" target="_blank">Github</a>
-                    <a href="./assets/nana_yentumey_cv.pdf" target="_blank">Download Resume</a>
+        <div class="screen reveal">
+            <div class="screen__bar">
+                <span class="green"><span class="blink">●</span> ONLINE / PLAYER 01</span>
+                <span class="cream">ACCRA, GH</span>
+            </div>
+            <div class="screen__body">
+                <div class="stars" aria-hidden="true"></div>
+                <div class="stars stars--far" aria-hidden="true"></div>
+                <button type="button" class="player" id="player" aria-label="Pixel-art Nana walking. Click to wave.">
+                    <span class="sprite sprite--walk" aria-hidden="true"></span>
+                    <span class="player__shadow" aria-hidden="true"></span>
+                    <span class="player__bubble" aria-hidden="true">HI!</span>
+                </button>
+                <div class="ground" aria-hidden="true"></div>
+                <span class="tag tag--green screen__tag">AWS CCP</span>
+            </div>
+            <div class="screen__foot">
+                <span>PRESS START</span>
+                <span class="blink">_</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== LEVEL 2: PLAYER PROFILE ========== -->
+<section id="profile" class="stage stage--cream" data-level="2">
+    <div class="wrap">
+        <p class="kicker reveal">◆ PLAYER PROFILE</p>
+        <h2 class="title reveal">ONE ENGINEER.<br>BACKEND TO CLOUD.</h2>
+
+        <div class="card card--dark profile reveal">
+            <div class="profile__pic" aria-hidden="true"><span class="sprite sprite--idle"></span></div>
+            <div class="profile__info">
+                <h3 class="profile__name">NANA YENTUMEY</h3>
+                <dl class="stats">
+                    <div><dt>CLASS</dt><dd>Software Engineer</dd></div>
+                    <div><dt>GUILD</dt><dd>AmaliTech</dd></div>
+                    <div><dt>BASE</dt><dd>Accra, Ghana</dd></div>
+                    <div><dt>RANK</dt><dd>BSc CS, Second Class Upper</dd></div>
+                </dl>
+                <p class="profile__text">Software engineer with a BSc in Computer Science, focused on backend, cloud, and security engineering. AWS Certified Cloud Practitioner who went from AWS re/Start to certification in under five months.</p>
+                <a href="./assets/Nana_Yentumey_Resume_2026.pdf" class="btn btn--small btn--green" target="_blank" rel="noopener">⤓ DOWNLOAD RESUME</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== LEVEL 3: QUEST LOG (EXPERIENCE) ========== -->
+<section id="quests" class="stage stage--purple" data-level="3">
+    <div class="wrap">
+        <p class="kicker kicker--green reveal">◆ QUEST LOG</p>
+        <h2 class="title title--cream reveal">WHERE I'VE PLAYED.</h2>
+
+        <ol class="quests">
+            <li class="quest card card--dark accent-green reveal">
+                <div class="quest__head">
+                    <span class="tag tag--green">ACTIVE QUEST</span>
+                    <span class="quest__date">NOV 2026 - PRESENT</span>
                 </div>
-            </section>
-
-            <section class="prof-sum">
-                <h2>Professional Summary</h2>
-                <p>I'm a motivated Computer Science undergraduate with strong interests in cloud engineering and cybersecurity, and a natural aptitude for problem-solving as well as a deep passion for technology. I'm eager to apply technical knowledge, analytical thinking, and creativity to real-world challenges while contributing meaningfully to innovative engineering teams and committing to continuous learning and personal improvement.</p>
-          </section>
-
-          <div class="line-break"></div>
-
-          <section id="work-history-wrapper" class="section--page">
-                <h2>Education</h2>
-
-                <div class="line-break"></div>
-
-                <div class="card--work-history">
-                    <strong>🎓 Bachelor of Science in Computer Science (In Progress)</strong>
-                    <ul>
-                        <li>4th Year, Single Major </li>
-                        <li>University of Ghana, Legon. </li>
-                        <li>2023 – Present</li>
-                        <li>Expected Graduation: 2026 </li>
-                    </ul>
-                </div>
-
-                <div class="line-break"></div>
-
-               <div class="card--work-history">
-                    <strong>🎓 High School Diploma </strong>
-                    <ul>
-                        <li>General Science </li>
-                        <li>Presbyterian Boys’ Senior High School, Legon </li>
-                        <li>2019-2022</li>
-    
-                    </ul>
-                </div>
-
-                <div class="line-break"></div>
-
-
-            </section>
-
-
-
-            <section class="section--page">
-                <h2>Technical Skills</h2>
-                <ul id="qualifications--list">
-                    <li>> Cloud platforms & architecture: AWS (EC2, S3, VPC, IAM) </li>
-                    <li>> Cloud security fundamentals: IAM, least privilege, MFA, Shared Responsibility Model</li>
-                    <li>> Networking & infrastructure: VPC design, security groups, NACLs</li>
-                    <li>> Monitoring & Logging: CloudTrail, CloudWatch</li>
-                    <li>> Data Protection: Encryption at rest & in transit, AWS KMS</li>
-                    <li>> Operating systems & scripting: Linux, Bash, Python  </li>
-                    <li>> Version control & DevOps: Git, GitHub, CI/CD concepts</li>
-                    <li>> Web development: HTML, CSS, JavaScript, React</li>
-                    <li>> Database management: SQL, NoSQL basics</li>
-                    <li>> Mobile development: React Native</li>
-                    <li>> APIs & integration: REST APIs</li>
+                <h3 class="quest__title">SYSTEM ENGINEER</h3>
+                <p class="quest__org">AmaliTech · Accra · National Service</p>
+                <ul class="quest__list">
+                    <li>Fixed an inherited Java 21 pricing service that quoted failed calculations as GHS 0 by adding input validation and typed exceptions, so bad requests fail loudly instead of returning a wrong price.</li>
+                    <li>Measured the existing tests with mutation testing (3 of 18 PIT mutants caught), then built a suite and GitHub Actions CI gate requiring 100% line and branch coverage and every mutant killed.</li>
+                    <li>Restructured a single-file Java rental tracker so a vehicle can no longer be both available and rented, preserving the original behaviour and adding JUnit tests.</li>
                 </ul>
+            </li>
 
-            </section>
-
-            <section class="section--page">
-                <h2>Tech stack</h2>
-
-                <div id="wrapper--techstack__items">
-                    <div class="card--techstack"><span>Amazon Web Services (EC2, S3, RDS, Lambda, API Gateway, etc)</span></div>
-                    <div class="card--techstack"><span>Linux, Bash/Python</span></div>
-                    <div class="card--techstack"><span>Git & GitHub, CI/CD concepts</span></div>
-                    <div class="card--techstack"><span>Security Groups, NACLs, VPC design</span></div>
-                    <div class="card--techstack"><span>IAM roles & policies, MFA, least-privilege access</span></div>
-                    <div class="card--techstack"><span>Encryption at rest & in transit, AWS KMS</span></div>
-                    <div class="card--techstack"><span>CloudTrail, CloudWatch</span></div>
-                    <div class="card--techstack"><span>Networking fundamentals (DNS, TCP/IP, HTTP/S, VPNs)</span></div>
-                    <div class="card--techstack"><span>Shared Responsibility Model, OWASP Top 10 (awareness)</span></div>
+            <li class="quest card card--dark accent-blue reveal">
+                <div class="quest__head">
+                    <span class="tag tag--blue">COMPLETE</span>
+                    <span class="quest__date">AUG 2025 - DEC 2025</span>
                 </div>
-            </section>
+                <h3 class="quest__title">CLOUD ENGINEERING TRAINEE</h3>
+                <p class="quest__org">AmaliTech · Remote · Apprenticeship</p>
+                <ul class="quest__list">
+                    <li>Trained in core AWS services (EC2, S3, RDS, VPC), IAM and the Shared Responsibility Model, and AWS cost optimization; earned AWS Certified Cloud Practitioner.</li>
+                </ul>
+            </li>
 
-            <section id="work-history-wrapper" class="section--page">
-                <h2>Work History</h2>
-
-                <div class="line-break"></div>
-
-                <div class="card--work-history">
-                    <strong>QuiverTech | Programming and Video Editing Intern (March 2025 - May 2025)</strong>
-                    <p>3/2025 - 5/2025</p>
-                    <ul>
-                        <li>Assisted in developing and debugging web applications, improving Ul responsiveness and functionality and edited videos using DaVinci Resolve, handling colour grading, audio syncing, visual eƯects. </li>
-                        <li>Collaborated with teams on content creation and software projects, meeting deadlines and feedback requirements and organized project files and documentation to support efficient workflows and version control.</li>
-                        <li>Onboarded and trained customers (Webinars & Conferences)</li>
-                        <li>Managed a small team of developers in the expansion of the LIMS system</li>
-                    </ul>
+            <li class="quest card card--dark accent-red reveal">
+                <div class="quest__head">
+                    <span class="tag tag--red">COMPLETE</span>
+                    <span class="quest__date">MAR 2025 - AUG 2025</span>
                 </div>
+                <h3 class="quest__title">PROGRAMMING &amp; VIDEO EDITING INTERN</h3>
+                <p class="quest__org">QuiverTech Solutions · Remote</p>
+                <ul class="quest__list">
+                    <li>Debugged web applications and improved UI responsiveness; produced promotional videos for the company's products.</li>
+                </ul>
+            </li>
 
-                <div class="line-break"></div>
-
-                <div class="card--work-history">
-                    <strong>Regina Truu | Part-Time Virtual Assistant</strong>
-                    <p>9/2024 - 2/2025</p>
-                    <ul>
-                        <li>Managed emails, calendars, and scheduling for the client, ensuring timely communication and organization and handled data entry, research, and report preparation with accuracy and efficiency. </li>
-                        <li>Coordinated meetings, travel plans, and task reminders to support daily operations and maintained confidentiality while managing sensitive information and client records.</li>
-                    </ul>
+            <li class="quest card card--dark accent-violet reveal">
+                <div class="quest__head">
+                    <span class="tag tag--violet">COMPLETE</span>
+                    <span class="quest__date">OCT 2023 - AUG 2024</span>
                 </div>
+                <h3 class="quest__title">FULL-STACK DEVELOPER &amp; TEAM LEAD</h3>
+                <p class="quest__org">Quetzal Tech · Student project group</p>
+                <ul class="quest__list">
+                    <li>Led a front-end team on a ReactJS web app, running sprints, delegating tasks, and reviewing code, and led development of UGnavigate, a Java campus navigation app.</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+</section>
 
-                <div class="line-break"></div>
+<!-- ========== LEVEL 4: SAVE FILES (PROJECTS) ========== -->
+<section id="builds" class="stage stage--cream" data-level="4">
+    <div class="wrap">
+        <p class="kicker reveal">◆ SAVE FILES</p>
+        <h2 class="title reveal">RECENT BUILDS.</h2>
 
-                <div class="card--work-history">
-                    <strong>Quetzal Tech | Full-stack Software Developer and Team Lead</strong>
-                    <p>10/2023 - 8/2024</p>
-                    <ul>
-                        <li>Led a front-end team to build a responsive web app with React/S, ensuring code quality and scalability. And collaborated with designers and backend teams to deliver seamless UI/UX.</li>
-                        <li>Spear-headed the development of a Java based navigation desktop app for students at the University of Ghana</li>
-                        <li>Managed sprints, delegated tasks, and conducted code reviews to boost productivity by an invaluable amount while fostering a strong, collaborative team culture.</li>
-                    </ul>
+        <div class="builds">
+            <article class="build reveal">
+                <div class="build__top"><span class="red">◆ SAVE FILE 01</span><span>JAN 2026</span></div>
+                <div class="build__art art--red" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#1a1530" d="M3 2h10v1h1v6h-1v2h-1v1h-1v1h-1v1H6v-1H5v-1H4v-1H3V9H2V3h1z"/><path fill="#fbe7b5" d="M4 3h8v6h-1v2h-1v1H9v1H7v-1H6v-1H5V9H4z"/><path fill="#ff5566" d="M7 5h2v3H7zM7 9h2v1H7z"/></svg>
                 </div>
+                <h3 class="build__title">INTRUSION DETECTION SYSTEM</h3>
+                <p class="build__text">A signature-based IDS for small business networks: monitors traffic, matches it against known attack signatures, generates alerts, and supports log analysis. Final year project, 2-person team.</p>
+                <ul class="chips"><li>NETWORK SECURITY</li><li>SIGNATURES</li><li>LOG ANALYSIS</li></ul>
+            </article>
 
-                <div class="line-break"></div>
-
-
-            </section>
-
-            <section class="section--page">
-                <h2>VALUES & PERSONAL ATTRIBUTES</h2>
-
-                <div id="wrapper--techstack__items">
-                    <div class="card--techstack"><span>Passionate about leveraging technology for meaningful impact </span></div>
-                    <div class="card--techstack"><span>Strong dedication to learning and continuous improvement </span></div>
-                    <div class="card--techstack"><span>Effective team player and client-focused approach to delivering results</span></div>
-                    <div class="card--techstack"><span>Analytical and detail-oriented mindset </span></div>
+            <article class="build reveal">
+                <div class="build__top"><span class="blue">◆ SAVE FILE 02</span><span>JAN 2026</span></div>
+                <div class="build__art art--blue" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#1a1530" d="M1 3h14v9H1z"/><path fill="#fbe7b5" d="M2 4h12v7H2z"/><path fill="#7ee06b" d="M3 9h2v1H3zM6 7h2v3H6zM9 5h2v5H9zM12 6h1v4h-1z"/><path fill="#1a1530" d="M6 12h4v2H6zM4 14h8v1H4z"/></svg>
                 </div>
-            </section>
+                <h3 class="build__title">SERVERLESS VISITOR COUNTER</h3>
+                <p class="build__text">The <strong>VISITS</strong> score in the top bar: each page load calls a Python Lambda function through API Gateway that increments a count in DynamoDB, with CORS and permissions set for secure browser access.</p>
+                <ul class="chips"><li>AWS LAMBDA</li><li>API GATEWAY</li><li>DYNAMODB</li><li>PYTHON</li></ul>
+                <a class="build__link" href="https://github.com/Nana-K-Yentumey/Nana_Yentumey_Resume" target="_blank" rel="noopener">▶ VIEW SOURCE</a>
+            </article>
 
-       
+            <article class="build reveal">
+                <div class="build__top"><span class="green">◆ SAVE FILE 03</span><span>MAR - APR 2026</span></div>
+                <div class="build__art art--green" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#1a1530" d="M0 8h4V6h1V4h1v2h1v6h1V2h1v6h1V7h1v1h4v1h-5v1h-1V9H9v5H8v1H7v-1H6V8H5v1H4v1H0z"/></svg>
+                </div>
+                <h3 class="build__title">PULSE CHECK API</h3>
+                <p class="build__text">A device monitoring REST API: registers devices, resets a per-device watchdog timer on each heartbeat, marks silent devices as down with a critical alert, and supports pausing for maintenance.</p>
+                <ul class="chips"><li>PYTHON</li><li>FASTAPI</li><li>REST</li></ul>
+            </article>
+
+            <article class="build reveal">
+                <div class="build__top"><span class="violet">◆ SAVE FILE 04</span><span>AUG 2025</span></div>
+                <div class="build__art art--violet" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#1a1530" d="M2 2h12v12H2z"/><path fill="#fbe7b5" d="M3 5h10v8H3z"/><path fill="#ff5566" d="M3 3h10v2H3z"/><path fill="#1a1530" d="M4 1h1v3H4zM11 1h1v3h-1z"/><path fill="#7ee06b" d="M5 7h2v2H5zM9 7h2v2H9zM5 10h2v2H5z"/><path fill="#8b6cf6" d="M9 10h2v2H9z"/></svg>
+                </div>
+                <h3 class="build__title">PHARMACY &amp; CLINIC BOOKING APPS</h3>
+                <p class="build__text">Two client/server desktop apps on SQL Server using stored procedures and parameterized queries, including a check that blocks double-booking a doctor.</p>
+                <ul class="chips"><li>C#</li><li>WINDOWS FORMS</li><li>SQL SERVER</li></ul>
+            </article>
         </div>
-        <div id="theme-switcher">
-            <div class="theme" id="theme-light" data-theme="light"></div>
-            <div class="theme" id="theme-dark" data-theme="dark"></div>
+
+        <p class="more reveal"><a href="https://github.com/Nana-K-Yentumey" target="_blank" rel="noopener" class="btn btn--dark">▶ MORE ON GITHUB</a></p>
+    </div>
+</section>
+
+<!-- ========== LEVEL 5: STAT SHEET (SKILLS) ========== -->
+<section id="skills" class="stage stage--purple" data-level="5">
+    <div class="wrap">
+        <p class="kicker kicker--green reveal">◆ STAT SHEET</p>
+        <h2 class="title title--cream reveal">SKILL TREE.</h2>
+
+        <div class="branches">
+            <div class="branch card card--dark reveal" style="--c: var(--green)">
+                <p class="branch__kicker">◆ SKILL BRANCH</p>
+                <h3 class="branch__title">LANGUAGES</h3>
+                <ul class="branch__list"><li>JAVA</li><li>PYTHON</li><li>JAVASCRIPT</li><li>SQL</li><li>C#</li><li>BASH / SHELL</li><li>HTML / CSS</li></ul>
+            </div>
+            <div class="branch card card--dark reveal" style="--c: var(--blue)">
+                <p class="branch__kicker">◆ SKILL BRANCH</p>
+                <h3 class="branch__title">AWS CLOUD</h3>
+                <ul class="branch__list"><li>LAMBDA</li><li>API GATEWAY</li><li>DYNAMODB</li><li>EC2 / S3</li><li>IAM / VPC</li><li>CLOUDFORMATION</li><li>RDS / ROUTE 53</li></ul>
+            </div>
+            <div class="branch card card--dark reveal" style="--c: var(--red)">
+                <p class="branch__kicker">◆ SKILL BRANCH</p>
+                <h3 class="branch__title">BACKEND &amp; DATA</h3>
+                <ul class="branch__list"><li>REST APIS</li><li>FASTAPI</li><li>CLIENT / SERVER</li><li>SQL SERVER</li><li>DYNAMODB (NOSQL)</li><li>LINUX</li></ul>
+            </div>
+            <div class="branch card card--dark reveal" style="--c: var(--violet)">
+                <p class="branch__kicker">◆ SKILL BRANCH</p>
+                <h3 class="branch__title">NET &amp; SECURITY</h3>
+                <ul class="branch__list"><li>TCP/IP · DNS</li><li>INTRUSION DETECTION</li><li>NMAP</li><li>WIRESHARK</li><li>IAM &amp; ACCESS CONTROL</li><li>INCIDENT RESPONSE</li></ul>
+            </div>
+            <div class="branch card card--dark branch--wide reveal" style="--c: var(--yellow)">
+                <p class="branch__kicker">◆ SKILL BRANCH</p>
+                <h3 class="branch__title">TESTING &amp; TOOLS</h3>
+                <ul class="branch__list branch__list--grid"><li>GIT</li><li>GITHUB ACTIONS CI</li><li>MAVEN</li><li>JUNIT 5</li><li>MOCKITO</li><li>JACOCO</li><li>PIT MUTATION TESTING</li><li>REACT</li><li>NODE.JS</li></ul>
+            </div>
         </div>
-    </body>
-    <script src="js/theme-switcher.js"></script>
+    </div>
+</section>
+
+<!-- ========== LEVEL 6: ACHIEVEMENTS ========== -->
+<section id="achievements" class="stage stage--cream" data-level="6">
+    <div class="wrap">
+        <p class="kicker reveal">◆ ACHIEVEMENTS UNLOCKED</p>
+        <h2 class="title reveal">TRAINING &amp; BADGES.</h2>
+
+        <div class="badges">
+            <div class="badge card reveal">
+                <div class="badge__icon bg-green" aria-hidden="true">🎓</div>
+                <div>
+                    <p class="badge__meta">2023 - 2026</p>
+                    <h3 class="badge__title">BSC COMPUTER SCIENCE</h3>
+                    <p class="badge__text">University of Ghana, Legon · Second Class Upper. Courses: Computer Networks, Cloud Computing, Information Security Management, Network Servers and Infrastructure, Systems Administration, Database Fundamentals, Machine Learning, Software Engineering.</p>
+                </div>
+            </div>
+            <div class="badge card reveal">
+                <div class="badge__icon bg-blue" aria-hidden="true">☁</div>
+                <div>
+                    <p class="badge__meta">AUG 2025 - OCT 2025</p>
+                    <h3 class="badge__title">AWS RE/START PROGRAM</h3>
+                    <p class="badge__text">Full-time cloud engineering program in Linux, Python and Shell scripting, and configuring, monitoring, and supporting EC2, S3, IAM, VPC, Lambda, CloudFormation, RDS, and Route 53.</p>
+                </div>
+            </div>
+            <div class="badge card reveal">
+                <div class="badge__icon bg-yellow" aria-hidden="true">★</div>
+                <div>
+                    <p class="badge__meta">DEC 2025 · VALID TO DEC 2028</p>
+                    <h3 class="badge__title">AWS CERTIFIED CLOUD PRACTITIONER</h3>
+                    <p class="badge__text">Plus AWS re/Start Graduate (Nov 2025).</p>
+                </div>
+            </div>
+            <div class="badge card reveal">
+                <div class="badge__icon bg-red" aria-hidden="true">♥</div>
+                <div>
+                    <p class="badge__meta">FEB 2023 - PRESENT</p>
+                    <h3 class="badge__title">PEER TUTOR</h3>
+                    <p class="badge__text">Volunteer tutor for fellow Computer Science students at the University of Ghana.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== LEVEL 7: FINAL STAGE (CONTACT) ========== -->
+<section id="contact" class="stage stage--purple" data-level="7">
+    <div class="wrap">
+        <p class="kicker kicker--green reveal center">◆ FINAL STAGE</p>
+        <h2 class="title title--cream reveal center">LET'S BUILD SOMETHING.</h2>
+        <p class="lead reveal center">Hiring, collaborating, or just want to talk cloud and security? Send a message.</p>
+
+        <form class="terminal card card--dark reveal" id="mission-form">
+            <div class="terminal__bar"><span class="green">◆ MESSAGE TERMINAL</span><span class="green">READY<span class="blink">_</span></span></div>
+
+            <fieldset>
+                <legend>01 / CHOOSE YOUR QUEST</legend>
+                <div class="choices">
+                    <label><input type="radio" name="quest" value="Job opportunity" checked><span>JOB OFFER</span></label>
+                    <label><input type="radio" name="quest" value="Collaboration"><span>COLLAB</span></label>
+                    <label><input type="radio" name="quest" value="Project"><span>PROJECT</span></label>
+                    <label><input type="radio" name="quest" value="Just saying hi"><span>SAY HI</span></label>
+                </div>
+            </fieldset>
+
+            <label class="field">
+                <span>02 / YOUR NAME</span>
+                <input type="text" name="name" placeholder="Player 2" autocomplete="name">
+            </label>
+
+            <label class="field">
+                <span>03 / MESSAGE</span>
+                <textarea name="message" rows="4" placeholder="Tell me what you're working on..."></textarea>
+            </label>
+
+            <button type="submit" class="btn btn--green btn--block">▶ SEND VIA EMAIL</button>
+            <p class="terminal__note">Opens your email app with the message filled in.</p>
+        </form>
+
+        <nav class="contact-links reveal" aria-label="Contact links">
+            <a href="mailto:nana.esseney@gmail.com" class="btn btn--small btn--outline">✉ EMAIL</a>
+            <a href="https://www.linkedin.com/in/nana-k-yentumey/" target="_blank" rel="noopener" class="btn btn--small btn--outline">LINKEDIN</a>
+            <a href="https://github.com/Nana-K-Yentumey" target="_blank" rel="noopener" class="btn btn--small btn--outline">GITHUB</a>
+            <a href="https://github.com/NanaYentumey" target="_blank" rel="noopener" class="btn btn--small btn--outline">GITHUB 2</a>
+            <a href="tel:+233551475112" class="btn btn--small btn--outline">☎ +233 55 147 5112</a>
+            <a href="./assets/Nana_Yentumey_Resume_2026.pdf" target="_blank" rel="noopener" class="btn btn--small btn--green">⤓ RESUME</a>
+        </nav>
+    </div>
+</section>
+
+</main>
+
+<footer class="footer">
+    <p class="green">★ THANKS FOR PLAYING ★</p>
+    <p>© <span id="year">2026</span> NANA YENTUMEY</p>
+</footer>
+
+<script src="./js/main.js"></script>
+</body>
 </html>
-
-
