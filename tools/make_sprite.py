@@ -71,8 +71,8 @@ def grid(body_down=0, legs='stand', blink=False, wave=None):
             for x in (*range(6, 10), *range(14, 18)):
                 g[y + d][x] = 'S'
     if wave:
-        # clear right arm, close the torso edge
-        for y in (17, 18, 19):
+        # clear right arm and the outline under its hand, close the torso edge
+        for y in (17, 18, 19, 20):
             for x in (18, 19, 20):
                 g[y + d][x] = '.'
             g[y + d][17] = 'K'
