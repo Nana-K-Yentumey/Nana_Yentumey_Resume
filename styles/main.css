@@ -520,7 +520,6 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 /* ---------- Motion ---------- */
 .blink { animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
-@keyframes bob { 50% { transform: translateY(-6px); } }
 
 /* .js is set in the page head, so content stays visible without JavaScript */
 .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .5s steps(5), transform .5s steps(5); }
