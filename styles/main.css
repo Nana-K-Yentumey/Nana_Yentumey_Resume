@@ -383,6 +383,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 
 /* ---------- Builds (projects) ---------- */
 .builds { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+.build--wide { grid-column: 1 / -1; }
 .build {
     background: var(--panel);
     color: var(--cream);
@@ -409,11 +410,10 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 .art--green  { background-color: var(--green); }
 .art--violet { background-color: var(--violet); }
 .build__title { font-family: var(--pixel); font-size: 14px; line-height: 1.5; color: var(--cream); padding: 0 6px; }
-.build__text { color: var(--muted); margin: 12px 0 0; padding: 0 6px; }
-.build__text strong { color: var(--green); font-family: var(--label); font-weight: 400; }
-.build .chips { padding: 0 6px; }
+.build .chips { padding: 0 6px; margin-bottom: 20px; }
+.build__list { margin: 12px 0 0; padding: 0 6px; }
 .build__link {
-    margin: 20px 6px 0;
+    margin: auto 6px 0; /* aligns links across side-by-side cards */
     padding-top: 16px;
     border-top: 1px solid var(--line);
     font-family: var(--label);
