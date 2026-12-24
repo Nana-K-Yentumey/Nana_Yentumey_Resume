@@ -337,12 +337,63 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
     border-left: 3px solid var(--ink);
     border-bottom: 3px solid var(--ink);
 }
-.player:hover .player__bubble, .player.is-waving .player__bubble { opacity: 1; transform: none; }
+.player:hover .player__bubble { opacity: 1; transform: none; }
 /* waving pauses the world */
 .screen__body:has(.player:hover) .ground,
-.screen__body:has(.player:hover) .stars,
-.screen__body:has(.player.is-waving) .ground,
-.screen__body:has(.player.is-waving) .stars { animation-play-state: paused; }
+.screen__body:has(.player:hover) .stars { animation-play-state: paused; }
+
+/* ---------- Runner game (js/game.js), played inside the hero screen ---------- */
+.screen__body.is-playing :is(.player, .ground, .screen__tag) { visibility: hidden; }
+.screen__body.is-frozen .stars { animation-play-state: paused; }
+.game { position: absolute; inset: 0; z-index: 2; }
+.game__canvas {
+    position: absolute;
+    left: 0; bottom: 0;
+    cursor: pointer;
+    touch-action: manipulation; /* no zoom on quick double taps */
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+.screen__body:has(.game__canvas:focus-visible) { outline: 3px dashed var(--green); outline-offset: 2px; }
+.game__quit {
+    position: absolute;
+    left: 8px; top: 8px;
+    min-width: 40px; min-height: 40px;
+    padding: 0;
+    background: var(--ink);
+    color: var(--cream);
+    border: 2px solid var(--line);
+    font-family: var(--pixel);
+    font-size: 12px;
+    cursor: pointer;
+}
+.game__quit:hover, .game__quit:focus-visible { color: var(--green); border-color: var(--green); }
+.game__score {
+    position: absolute;
+    right: 12px; top: 14px;
+    margin: 0;
+    font-family: var(--label);
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: var(--cream);
+}
+/* beside the fallen player's head; --px is the size of one game pixel, set in game.js */
+.game__ouch { left: calc(35 * var(--px)); top: auto; bottom: calc(18 * var(--px)); }
+.game__ouch.is-shown { opacity: 1; transform: none; }
+.game__message {
+    position: absolute;
+    left: 0; right: 0; top: 30%;
+    margin: 0;
+    padding: 0 12px;
+    font-family: var(--pixel);
+    font-size: 14px;
+    line-height: 1.9;
+    text-align: center;
+    white-space: pre-line;
+    color: var(--cream);
+    text-shadow: 2px 2px 0 var(--ink);
+    pointer-events: none;
+}
 
 @keyframes scroll-x { to { background-position-x: var(--scroll, -520px); } }
 .stars--far { --scroll: -160px; } /* 140px start minus one 300px tile */

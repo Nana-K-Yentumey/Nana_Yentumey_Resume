@@ -91,25 +91,15 @@
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// ===== Hero sprite: hover or tap to wave =====
+// ===== Hero sprite: wave on hover (a click starts the game, see game.js) =====
 (function player() {
     const btn = document.getElementById("player");
     if (!btn) return;
     const sprite = btn.querySelector(".sprite");
-    let timer;
     const setWave = (on) => {
         sprite.classList.toggle("sprite--wave", on);
         sprite.classList.toggle("sprite--walk", !on);
     };
     btn.addEventListener("mouseenter", () => setWave(true));
-    btn.addEventListener("mouseleave", () => { if (!btn.classList.contains("is-waving")) setWave(false); });
-    btn.addEventListener("click", () => {
-        clearTimeout(timer);
-        btn.classList.add("is-waving");
-        setWave(true);
-        timer = setTimeout(() => {
-            btn.classList.remove("is-waving");
-            if (!btn.matches(":hover")) setWave(false);
-        }, 1800);
-    });
+    btn.addEventListener("mouseleave", () => setWave(false));
 })();

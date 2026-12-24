@@ -57,10 +57,10 @@
                 <span class="green"><span class="blink">●</span> ONLINE / PLAYER 01</span>
                 <span class="cream">ACCRA, GH</span>
             </div>
-            <div class="screen__body">
+            <div class="screen__body" id="game-screen">
                 <div class="stars" aria-hidden="true"></div>
                 <div class="stars stars--far" aria-hidden="true"></div>
-                <button type="button" class="player" id="player" aria-label="Pixel-art Nana walking. Click to wave.">
+                <button type="button" class="player" id="player" aria-label="Play the runner game with pixel-art Nana">
                     <span class="sprite sprite--walk" aria-hidden="true"></span>
                     <span class="player__shadow" aria-hidden="true"></span>
                     <span class="player__bubble" aria-hidden="true">HI!</span>
@@ -69,7 +69,7 @@
                 <span class="tag tag--green screen__tag">AWS CCP</span>
             </div>
             <div class="screen__foot">
-                <span>PRESS START</span>
+                <span id="screen-hint">PRESS START</span>
                 <span class="blink">_</span>
             </div>
         </div>
@@ -319,5 +319,6 @@
 </footer>
 
 <script src="./js/main.js" onerror="document.documentElement.classList.remove('js')"></script>
+<script type="module" src="./js/game.js"></script>
 </body>
 </html>
