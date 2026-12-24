@@ -521,13 +521,13 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 @keyframes blink { 50% { opacity: 0; } }
 @keyframes bob { 50% { transform: translateY(-6px); } }
 
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity .5s steps(5), transform .5s steps(5); }
-.reveal.is-visible { opacity: 1; transform: none; }
-.no-js .reveal { opacity: 1; transform: none; }
+/* .js is set in the page head, so content stays visible without JavaScript */
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .5s steps(5), transform .5s steps(5); }
+.js .reveal.is-visible { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .reveal { opacity: 1; transform: none; transition: none; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
     .blink, .sprite, .stars, .ground { animation: none; }
 }
 
