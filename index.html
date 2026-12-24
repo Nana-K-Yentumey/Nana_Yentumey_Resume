@@ -84,9 +84,9 @@
                     <div><dt>CLASS</dt><dd>Software Engineer</dd></div>
                     <div><dt>GUILD</dt><dd>AmaliTech</dd></div>
                     <div><dt>BASE</dt><dd>Accra, Ghana</dd></div>
-                    <div><dt>RANK</dt><dd>BSc CS, Second Class Upper</dd></div>
+                    <div><dt>RANK</dt><dd>B.S. Computer Science, graduating Feb 2027</dd></div>
                 </dl>
-                <p class="profile__text">Software engineer with a BSc in Computer Science, focused on backend, cloud, and security engineering. AWS Certified Cloud Practitioner who went from AWS re/Start to certification in under five months.</p>
+                <p class="profile__text">Software engineer focused on backend, cloud, and security engineering, graduating with a B.S. in Computer Science in February 2027. AWS Certified Cloud Practitioner.</p>
                 <a href="./assets/Nana_Yentumey_Resume_2026.pdf" class="btn btn--small btn--green" target="_blank" rel="noopener">⤓ DOWNLOAD RESUME</a>
             </div>
         </div>
@@ -105,12 +105,13 @@
                     <span class="tag tag--green">ACTIVE QUEST</span>
                     <span class="quest__date">NOV 2026 - PRESENT</span>
                 </div>
-                <h3 class="quest__title">SYSTEM ENGINEER</h3>
-                <p class="quest__org">AmaliTech · Accra · National Service</p>
+                <h3 class="quest__title">SOFTWARE ENGINEER</h3>
+                <p class="quest__org">AmaliTech · NSP - Systems Engineering Track</p>
                 <ul class="quest__list">
-                    <li>Fixed an inherited Java 21 pricing service that quoted failed calculations as GHS 0 by adding input validation and typed exceptions, so bad requests fail loudly instead of returning a wrong price.</li>
-                    <li>Measured the existing tests with mutation testing (3 of 18 PIT mutants caught), then built a suite and GitHub Actions CI gate requiring 100% line and branch coverage and every mutant killed.</li>
-                    <li>Restructured a single-file Java rental tracker so a vehicle can no longer be both available and rented, preserving the original behaviour and adding JUnit tests.</li>
+                    <li>Exposed a critical pricing bug hidden by an AI-generated test suite (failed quotes billed at GHS 0), then redesigned the Java service and raised mutation coverage from 17% to 100%.</li>
+                    <li>Eliminated 9 concurrency and resource defects in a multi-threaded Java batch job, taking it from failing 200 of 200 stress runs to zero.</li>
+                    <li>Extended a Spring Boot REST API so retried booking requests never double-book, backed by 128 tests.</li>
+                    <li>Designed a normalized PostgreSQL data model from messy CSV exports, backed by 130 tests.</li>
                 </ul>
             </li>
 
@@ -120,33 +121,9 @@
                     <span class="quest__date">AUG 2025 - DEC 2025</span>
                 </div>
                 <h3 class="quest__title">CLOUD ENGINEERING TRAINEE</h3>
-                <p class="quest__org">AmaliTech · Remote · Apprenticeship</p>
+                <p class="quest__org">AmaliTech · Apprenticeship</p>
                 <ul class="quest__list">
-                    <li>Trained in core AWS services (EC2, S3, RDS, VPC), IAM and the Shared Responsibility Model, and AWS cost optimization; earned AWS Certified Cloud Practitioner.</li>
-                </ul>
-            </li>
-
-            <li class="quest card card--dark accent-red reveal">
-                <div class="quest__head">
-                    <span class="tag tag--red">COMPLETE</span>
-                    <span class="quest__date">MAR 2025 - AUG 2025</span>
-                </div>
-                <h3 class="quest__title">PROGRAMMING &amp; VIDEO EDITING INTERN</h3>
-                <p class="quest__org">QuiverTech Solutions · Remote</p>
-                <ul class="quest__list">
-                    <li>Debugged web applications and improved UI responsiveness; produced promotional videos for the company's products.</li>
-                </ul>
-            </li>
-
-            <li class="quest card card--dark accent-violet reveal">
-                <div class="quest__head">
-                    <span class="tag tag--violet">COMPLETE</span>
-                    <span class="quest__date">OCT 2023 - AUG 2024</span>
-                </div>
-                <h3 class="quest__title">FULL-STACK DEVELOPER &amp; TEAM LEAD</h3>
-                <p class="quest__org">Quetzal Tech · Student project group</p>
-                <ul class="quest__list">
-                    <li>Led a front-end team on a ReactJS web app, running sprints, delegating tasks, and reviewing code, and led development of UGnavigate, a Java campus navigation app.</li>
+                    <li>Built AWS solutions for real-world scenarios, guided by industry experts, covering compute, networking, security and storage, and earned AWS Certified Cloud Practitioner.</li>
                 </ul>
             </li>
         </ol>
@@ -160,45 +137,50 @@
         <h2 class="title reveal">RECENT BUILDS.</h2>
 
         <div class="builds">
-            <article class="build reveal">
-                <div class="build__top"><span class="red">◆ SAVE FILE 01</span><span>JAN 2026</span></div>
+            <article class="build build--wide reveal">
+                <div class="build__top"><span class="red">◆ SAVE FILE 01</span><span>SECURITY</span></div>
                 <div class="build__art art--red" aria-hidden="true">
                     <svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#1a1530" d="M3 2h10v1h1v6h-1v2h-1v1h-1v1h-1v1H6v-1H5v-1H4v-1H3V9H2V3h1z"/><path fill="#fbe7b5" d="M4 3h8v6h-1v2h-1v1H9v1H7v-1H6v-1H5V9H4z"/><path fill="#ff5566" d="M7 5h2v3H7zM7 9h2v1H7z"/></svg>
                 </div>
-                <h3 class="build__title">INTRUSION DETECTION SYSTEM</h3>
-                <p class="build__text">A signature-based IDS for small business networks: monitors traffic, matches it against known attack signatures, generates alerts, and supports log analysis. Final year project, 2-person team.</p>
-                <ul class="chips"><li>NETWORK SECURITY</li><li>SIGNATURES</li><li>LOG ANALYSIS</li></ul>
+                <h3 class="build__title">SENTRYWATCH: NETWORK INTRUSION DETECTION SYSTEM</h3>
+                <ul class="quest__list build__list">
+                    <li>Re-engineered detection to cut false alarms by 99% (319 to 2) while catching more attacks, beating an untuned Suricata 8 in my attack lab (30 vs 24 of 34 attacks caught).</li>
+                    <li>Detected password guessing inside encrypted SSH traffic, catching attacks that Suricata missed.</li>
+                    <li>Designed automatic blocking that attackers can't turn against innocent hosts with forged traffic.</li>
+                    <li>Built the React security console end to end, from authentication to live alerts and firewall control.</li>
+                    <li>Made quality measurable: CI blocks any change that makes detection worse, alongside about 840 tests.</li>
+                </ul>
+                <ul class="chips"><li>PYTHON</li><li>FASTAPI</li><li>REACT</li><li>DOCKER</li></ul>
+                <a class="build__link" href="https://github.com/Nana-K-Yentumey/SentryWatch" target="_blank" rel="noopener" aria-label="View Sentrywatch on GitHub">▶ VIEW PROJECT</a>
             </article>
 
             <article class="build reveal">
-                <div class="build__top"><span class="blue">◆ SAVE FILE 02</span><span>JAN 2026</span></div>
+                <div class="build__top"><span class="blue">◆ SAVE FILE 02</span><span>AI SECURITY</span></div>
                 <div class="build__art art--blue" aria-hidden="true">
-                    <svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#1a1530" d="M1 3h14v9H1z"/><path fill="#fbe7b5" d="M2 4h12v7H2z"/><path fill="#7ee06b" d="M3 9h2v1H3zM6 7h2v3H6zM9 5h2v5H9zM12 6h1v4h-1z"/><path fill="#1a1530" d="M6 12h4v2H6zM4 14h8v1H4z"/></svg>
+                    <svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#1a1530" d="M5 3h6v1h2v1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-2v1H5v-1H3v-1H2v-1H1V9H0V7h1V6h1V5h1V4h2z"/><path fill="#fbe7b5" d="M5 4h6v1h2v1h1v1h1v2h-1v1h-1v1h-2v1H5v-1H3v-1H2V9H1V7h1V6h1V5h2z"/><path fill="#4cc2f2" d="M6 5h4v1h1v4h-1v1H6v-1H5V6h1z"/><path fill="#1a1530" d="M7 7h2v2H7z"/></svg>
                 </div>
-                <h3 class="build__title">SERVERLESS VISITOR COUNTER</h3>
-                <p class="build__text">The <strong>VISITS</strong> score in the top bar: each page load calls a Python Lambda function through API Gateway that increments a count in DynamoDB, with CORS and permissions set for secure browser access.</p>
-                <ul class="chips"><li>AWS LAMBDA</li><li>API GATEWAY</li><li>DYNAMODB</li><li>PYTHON</li></ul>
-                <a class="build__link" href="https://github.com/Nana-K-Yentumey/Nana_Yentumey_Resume" target="_blank" rel="noopener">▶ VIEW SOURCE</a>
+                <h3 class="build__title">SIX-EYES: PROMPT INJECTION DETECTOR</h3>
+                <ul class="quest__list build__list">
+                    <li>Built and released an API that scores text for hidden instructions aimed at AI agents.</li>
+                    <li>Integrated an open-source machine-learning model in Java, matching Python's scores to within 0.001.</li>
+                    <li>Engineered it to fail safely: it sheds excess load and never reports an error as a clean result.</li>
+                </ul>
+                <ul class="chips"><li>JAVA</li><li>SPRING BOOT</li><li>ONNX</li><li>DOCKER</li></ul>
+                <a class="build__link" href="https://github.com/Nana-K-Yentumey/six-eyes" target="_blank" rel="noopener" aria-label="View Six-Eyes on GitHub">▶ VIEW PROJECT</a>
             </article>
 
             <article class="build reveal">
-                <div class="build__top"><span class="green">◆ SAVE FILE 03</span><span>MAR - APR 2026</span></div>
+                <div class="build__top"><span class="green">◆ SAVE FILE 03</span><span>MOBILE + CLOUD</span></div>
                 <div class="build__art art--green" aria-hidden="true">
-                    <svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#1a1530" d="M0 8h4V6h1V4h1v2h1v6h1V2h1v6h1V7h1v1h4v1h-5v1h-1V9H9v5H8v1H7v-1H6V8H5v1H4v1H0z"/></svg>
+                    <svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#1a1530" d="M4 0h8v1h1v14h-1v1H4v-1H3V1h1z"/><path fill="#fbe7b5" d="M4 2h8v11H4z"/><path fill="#ff5566" d="M5 3h6v5H5z"/><path fill="#fbe7b5" d="M7 4h1v3H7zM8 5h1v1H8z"/><path fill="#7ee06b" d="M5 9h6v1H5z"/><path fill="#8b6cf6" d="M5 11h4v1H5z"/><path fill="#c9c1e6" d="M7 14h2v1H7z"/></svg>
                 </div>
-                <h3 class="build__title">PULSE CHECK API</h3>
-                <p class="build__text">A device monitoring REST API: registers devices, resets a per-device watchdog timer on each heartbeat, marks silent devices as down with a critical alert, and supports pausing for maintenance.</p>
-                <ul class="chips"><li>PYTHON</li><li>FASTAPI</li><li>REST</li></ul>
-            </article>
-
-            <article class="build reveal">
-                <div class="build__top"><span class="violet">◆ SAVE FILE 04</span><span>AUG 2025</span></div>
-                <div class="build__art art--violet" aria-hidden="true">
-                    <svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#1a1530" d="M2 2h12v12H2z"/><path fill="#fbe7b5" d="M3 5h10v8H3z"/><path fill="#ff5566" d="M3 3h10v2H3z"/><path fill="#1a1530" d="M4 1h1v3H4zM11 1h1v3h-1z"/><path fill="#7ee06b" d="M5 7h2v2H5zM9 7h2v2H9zM5 10h2v2H5z"/><path fill="#8b6cf6" d="M9 10h2v2H9z"/></svg>
-                </div>
-                <h3 class="build__title">PHARMACY &amp; CLINIC BOOKING APPS</h3>
-                <p class="build__text">Two client/server desktop apps on SQL Server using stored procedures and parameterized queries, including a check that blocks double-booking a doctor.</p>
-                <ul class="chips"><li>C#</li><li>WINDOWS FORMS</li><li>SQL SERVER</li></ul>
+                <h3 class="build__title">RECOMMEND SOMETHING: MOBILE APP AND CLOUD API</h3>
+                <ul class="quest__list build__list">
+                    <li>Built an Android app and deployed its serverless API, recommending films, series, anime and manga.</li>
+                    <li>Kept responses dependable with retries, a time limit on every request and 42 automated API tests.</li>
+                </ul>
+                <ul class="chips"><li>TYPESCRIPT</li><li>AWS LAMBDA</li><li>EXPO</li></ul>
+                <a class="build__link" href="https://github.com/Nana-K-Yentumey/recommend-something" target="_blank" rel="noopener" aria-label="View Recommend Something on GitHub">▶ VIEW PROJECT</a>
             </article>
         </div>
 
@@ -216,27 +198,17 @@
             <div class="branch card card--dark reveal" style="--c: var(--green)">
                 <p class="branch__kicker">◆ SKILL BRANCH</p>
                 <h3 class="branch__title">LANGUAGES</h3>
-                <ul class="branch__list"><li>JAVA</li><li>PYTHON</li><li>JAVASCRIPT</li><li>SQL</li><li>C#</li><li>BASH / SHELL</li><li>HTML / CSS</li></ul>
+                <ul class="branch__list"><li>JAVA</li><li>PYTHON</li><li>TYPESCRIPT</li><li>JAVASCRIPT</li><li>SQL</li></ul>
             </div>
             <div class="branch card card--dark reveal" style="--c: var(--blue)">
                 <p class="branch__kicker">◆ SKILL BRANCH</p>
-                <h3 class="branch__title">AWS CLOUD</h3>
-                <ul class="branch__list"><li>LAMBDA</li><li>API GATEWAY</li><li>DYNAMODB</li><li>EC2 / S3</li><li>IAM / VPC</li><li>CLOUDFORMATION</li><li>RDS / ROUTE 53</li></ul>
-            </div>
-            <div class="branch card card--dark reveal" style="--c: var(--red)">
-                <p class="branch__kicker">◆ SKILL BRANCH</p>
-                <h3 class="branch__title">BACKEND &amp; DATA</h3>
-                <ul class="branch__list"><li>REST APIS</li><li>FASTAPI</li><li>CLIENT / SERVER</li><li>SQL SERVER</li><li>DYNAMODB (NOSQL)</li><li>LINUX</li></ul>
-            </div>
-            <div class="branch card card--dark reveal" style="--c: var(--violet)">
-                <p class="branch__kicker">◆ SKILL BRANCH</p>
-                <h3 class="branch__title">NET &amp; SECURITY</h3>
-                <ul class="branch__list"><li>TCP/IP · DNS</li><li>INTRUSION DETECTION</li><li>NMAP</li><li>WIRESHARK</li><li>IAM &amp; ACCESS CONTROL</li><li>INCIDENT RESPONSE</li></ul>
+                <h3 class="branch__title">FRAMEWORKS</h3>
+                <ul class="branch__list"><li>SPRING BOOT</li><li>FASTAPI</li><li>REACT</li><li>REACT NATIVE</li></ul>
             </div>
             <div class="branch card card--dark branch--wide reveal" style="--c: var(--yellow)">
                 <p class="branch__kicker">◆ SKILL BRANCH</p>
-                <h3 class="branch__title">TESTING &amp; TOOLS</h3>
-                <ul class="branch__list branch__list--grid"><li>GIT</li><li>GITHUB ACTIONS CI</li><li>MAVEN</li><li>JUNIT 5</li><li>MOCKITO</li><li>JACOCO</li><li>PIT MUTATION TESTING</li><li>REACT</li><li>NODE.JS</li></ul>
+                <h3 class="branch__title">CLOUD &amp; TOOLS</h3>
+                <ul class="branch__list branch__list--grid"><li>AWS</li><li>DOCKER</li><li>POSTGRESQL</li><li>GIT</li><li>GITHUB ACTIONS (CI/CD)</li><li>LINUX</li></ul>
             </div>
         </div>
     </div>
@@ -252,25 +224,41 @@
             <div class="badge card reveal">
                 <div class="badge__icon bg-green" aria-hidden="true">🎓</div>
                 <div>
-                    <p class="badge__meta">2023 - 2026</p>
-                    <h3 class="badge__title">BSC COMPUTER SCIENCE</h3>
-                    <p class="badge__text">University of Ghana, Legon · Second Class Upper. Courses: Computer Networks, Cloud Computing, Information Security Management, Network Servers and Infrastructure, Systems Administration, Database Fundamentals, Machine Learning, Software Engineering.</p>
+                    <p class="badge__meta">GRADUATING FEB 2027</p>
+                    <h3 class="badge__title">B.S. COMPUTER SCIENCE</h3>
+                    <p class="badge__text">Bachelor of Science, University of Ghana, Legon.</p>
+                </div>
+            </div>
+            <div class="badge card reveal">
+                <div class="badge__icon bg-yellow" aria-hidden="true">★</div>
+                <div>
+                    <p class="badge__meta">DEC 2025 - DEC 2028</p>
+                    <h3 class="badge__title">AWS CERTIFIED CLOUD PRACTITIONER</h3>
+                    <p class="badge__text">Amazon Web Services certification.</p>
                 </div>
             </div>
             <div class="badge card reveal">
                 <div class="badge__icon bg-blue" aria-hidden="true">☁</div>
                 <div>
                     <p class="badge__meta">AUG 2025 - OCT 2025</p>
-                    <h3 class="badge__title">AWS RE/START PROGRAM</h3>
-                    <p class="badge__text">Full-time cloud engineering program in Linux, Python and Shell scripting, and configuring, monitoring, and supporting EC2, S3, IAM, VPC, Lambda, CloudFormation, RDS, and Route 53.</p>
+                    <h3 class="badge__title">AWS RE/START COHORT</h3>
+                    <p class="badge__text">Member of the Cloud Engineering cohort.</p>
                 </div>
             </div>
             <div class="badge card reveal">
-                <div class="badge__icon bg-yellow" aria-hidden="true">★</div>
+                <div class="badge__icon bg-green" aria-hidden="true">◆</div>
                 <div>
-                    <p class="badge__meta">DEC 2025 · VALID TO DEC 2028</p>
-                    <h3 class="badge__title">AWS CERTIFIED CLOUD PRACTITIONER</h3>
-                    <p class="badge__text">Plus AWS re/Start Graduate (Nov 2025).</p>
+                    <p class="badge__meta">MEMBER</p>
+                    <h3 class="badge__title">COMPSSA</h3>
+                    <p class="badge__text">University of Ghana.</p>
+                </div>
+            </div>
+            <div class="badge card reveal">
+                <div class="badge__icon bg-yellow" aria-hidden="true">⚑</div>
+                <div>
+                    <p class="badge__meta">OCT 2023 - AUG 2024</p>
+                    <h3 class="badge__title">TEAM LEAD, QUETZAL TECH</h3>
+                    <p class="badge__text">Student project group; ran sprints and code reviews.</p>
                 </div>
             </div>
             <div class="badge card reveal">
@@ -278,7 +266,7 @@
                 <div>
                     <p class="badge__meta">FEB 2023 - PRESENT</p>
                     <h3 class="badge__title">PEER TUTOR</h3>
-                    <p class="badge__text">Volunteer tutor for fellow Computer Science students at the University of Ghana.</p>
+                    <p class="badge__text">Mentor Computer Science students at the University of Ghana.</p>
                 </div>
             </div>
         </div>
@@ -323,7 +311,6 @@
             <a href="mailto:nana.esseney@gmail.com" class="btn btn--small btn--outline">✉ EMAIL</a>
             <a href="https://www.linkedin.com/in/nana-k-yentumey/" target="_blank" rel="noopener" class="btn btn--small btn--outline">LINKEDIN</a>
             <a href="https://github.com/Nana-K-Yentumey" target="_blank" rel="noopener" class="btn btn--small btn--outline">GITHUB</a>
-            <a href="https://github.com/NanaYentumey" target="_blank" rel="noopener" class="btn btn--small btn--outline">GITHUB 2</a>
             <a href="tel:+233551475112" class="btn btn--small btn--outline">☎ +233 55 147 5112</a>
             <a href="./assets/Nana_Yentumey_Resume_2026.pdf" target="_blank" rel="noopener" class="btn btn--small btn--green">⤓ RESUME</a>
         </nav>
