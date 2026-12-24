@@ -61,14 +61,26 @@
 // ===== Contact form: open the visitor's email app with the message =====
 (function contact() {
     const form = document.getElementById("mission-form");
+    const textFields = [form.elements.name, form.elements.message];
+
+    // "required" alone accepts whitespace-only text
+    const rejectBlank = (field) => {
+        const isOnlySpaces = field.value !== "" && field.value.trim() === "";
+        field.setCustomValidity(isOnlySpaces ? "Please fill in this field." : "");
+    };
+    textFields.forEach((field) => {
+        rejectBlank(field); // browsers may restore typed text on reload
+        field.addEventListener("input", () => rejectBlank(field));
+    });
+
     form.addEventListener("submit", (e) => {
         e.preventDefault();
         const data = new FormData(form);
         const quest = data.get("quest") || "Hello";
-        const name = (data.get("name") || "").trim();
-        const message = (data.get("message") || "").trim();
-        const subject = `${quest}${name ? " - from " + name : ""}`;
-        const body = `${message}${name ? "\n\n- " + name : ""}`;
+        const name = data.get("name").trim();
+        const message = data.get("message").trim();
+        const subject = `${quest} - from ${name}`;
+        const body = `${message}\n\n- ${name}`;
         window.location.href =
             "mailto:nana.esseney@gmail.com?subject=" +
             encodeURIComponent(subject) +
