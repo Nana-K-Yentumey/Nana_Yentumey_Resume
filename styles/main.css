@@ -266,7 +266,8 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 }
 
 /* ---------- Pixel sprite ----------
-   Sheet: 4 frames x 3 rows of 24x24 px (walk / idle / wave).
+   Sheet: 4 frames x 4 rows of 24x24 px
+   (side walk / front idle / front wave / hero wave, facing front).
    --px sets the on-screen size of one sprite pixel. */
 .sprite {
     --px: 6px;
@@ -274,13 +275,13 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
     width: calc(24 * var(--px));
     height: calc(24 * var(--px));
     background: url("../assets/images/nana_sprite.png") no-repeat;
-    background-size: calc(96 * var(--px)) calc(72 * var(--px));
+    background-size: calc(96 * var(--px)) calc(96 * var(--px));
     image-rendering: pixelated;
     image-rendering: crisp-edges;
 }
 .sprite--walk { background-position-y: 0; animation: sprite-walk .6s steps(4) infinite; }
 .sprite--idle { background-position-y: calc(-24 * var(--px)); animation: sprite-idle 3.2s steps(1) infinite; }
-.sprite--wave { background-position-y: calc(-48 * var(--px)); animation: sprite-walk .5s steps(4) infinite; }
+.sprite--wave { background-position-y: calc(-72 * var(--px)); animation: sprite-walk .5s steps(4) infinite; }
 
 @keyframes sprite-walk { from { background-position-x: 0; } to { background-position-x: calc(-96 * var(--px)); } }
 @keyframes sprite-idle {
@@ -306,12 +307,13 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 .player:focus-visible { outline: 3px dashed var(--green); outline-offset: 4px; }
 .player__shadow {
     position: absolute;
-    left: 50%; bottom: 2px;
+    left: 40%; bottom: 2px; /* centred under the side-view body */
     width: 60%; height: 8px;
     transform: translateX(-50%);
     background: rgba(0,0,0,.35);
     z-index: -1;
 }
+.sprite--wave + .player__shadow { left: 50%; } /* facing front */
 .player__bubble {
     position: absolute;
     left: 78%; top: -6px;
