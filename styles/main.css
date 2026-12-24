@@ -344,7 +344,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 .screen__body:has(.player.is-waving) .stars { animation-play-state: paused; }
 
 @keyframes scroll-x { to { background-position-x: var(--scroll, -520px); } }
-.stars--far { --scroll: -300px; }
+.stars--far { --scroll: -160px; } /* 140px start minus one 300px tile */
 
 /* ---------- Profile ---------- */
 .profile { display: grid; grid-template-columns: 200px 1fr; gap: 32px; padding: 32px; }
