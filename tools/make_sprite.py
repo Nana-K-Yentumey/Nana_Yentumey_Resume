@@ -10,8 +10,8 @@ PAL = {
     'h': (74, 63, 122),    # hair shine
     'S': (154, 100, 64),   # skin
     's': (116, 72, 44),    # skin shade
-    'G': (251, 231, 181),  # glasses frame (cream)
-    'L': (76, 194, 242),   # lens (blue)
+    'G': (18, 14, 36),     # glasses frame (black)
+    'L': (255, 255, 255),  # lens (white)
     'T': (126, 224, 107),  # hoodie (green)
     't': (79, 174, 69),    # hoodie shade
     'C': (251, 231, 181),  # hoodie strings
@@ -28,11 +28,11 @@ BODY = [
  "......KKHHHHHHHHKK......",
  ".....KHHHhhHHHHHHHK.....",
  "....KHHHhHHHHHHHHHHK....",
- "....KHHHHHHHHHHHHHHK....",
  "....KHHSSSSSSSSSSHHK....",
- "....KHSSSSSSSSSSSSHK....",
  "....KGGGGGGSSGGGGGGK....",
- "....KGLKLLGSSGLLKLGK....",
+ "....KGLLLLGSSGLLLLGK....",
+ "....KGLKKLGGGGLKKLGK....",
+ "....KGLLLLGSSGLLLLGK....",
  "....KGGGGGGSSGGGGGGK....",
  "....KSSSSSSssSSSSSSK....",
  "....KSSSSSsKKsSSSSSK....",
@@ -66,13 +66,10 @@ def grid(body_down=0, legs='stand', blink=False, wave=None):
             if c != '.':
                 g[yy][x] = c
     d = body_down
-    if blink:  # pupils vanish, lens shows a lid line
-        for x in (7, 16):
-            g[9 + d][x] = 'L'
-        for x in range(6, 10):
-            g[9 + d][x] = 'K' if x in (7, 8) else g[9 + d][x]
-        for x in range(14, 18):
-            g[9 + d][x] = 'K' if x in (15, 16) else g[9 + d][x]
+    if blink:  # eyelids cover both lenses
+        for y in (7, 8, 9):
+            for x in (*range(6, 10), *range(14, 18)):
+                g[y + d][x] = 'S'
     if wave:
         # clear right arm, close the torso edge
         for y in (17, 18, 19):
@@ -104,11 +101,11 @@ SIDE_BODY = [
  "....KKHHHHHHHHKK........",
  "...KHHHhhHHHHHHHK.......",
  "..KHHHhHHHHHHHHHHK......",
- "..KHHHHHHHHHHHHHHK......",
  "..KHHHHHHHHHSSSSSK......",
- "..KHHHHHHHHSSSSSSK......",
- "..KHHHHHHHSSGGGGGGK.....",
- "..KHHHSSGGGGGLLKLGK.....",
+ "..KHHHHHHHHSGGGGGG......",
+ "..KHHHHHHHHSGLLLLG......",
+ "..KHHHHHHHSSGLLKLG......",
+ "..KHHHSSGGGGGLLLLG......",
  "..KHHHSsSSSSGGGGGGSK....",
  "...KHHSSSSSSSSSSSSK.....",
  "...KHSSSSSSSSSSKKK......",
