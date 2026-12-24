@@ -1,4 +1,5 @@
-"""Build a 24x24 pixel sprite sheet: rows = walk, idle, wave (4 frames each)."""
+"""Build a 24x24 pixel sprite sheet: rows = side walk, front idle, front wave, hero wave
+(4 frames each)."""
 from PIL import Image
 import sys
 
@@ -15,7 +16,10 @@ PAL = {
     't': (79, 174, 69),    # hoodie shade
     'C': (251, 231, 181),  # hoodie strings
     'P': (74, 63, 122),    # trousers
-    'B': (12, 9, 26),      # shoes
+    'p': (52, 43, 92),     # far leg, in shade
+    'B': (12, 9, 26),      # shoes, portrait and icons
+    'W': (251, 231, 181),  # shoes, hero scene: pale so the steps show on the dark scene
+    'w': (170, 152, 128),  # far shoe, in shade
 }
 
 BODY = [
@@ -45,12 +49,6 @@ LEGS = {
  'stand': [".......KPPPKKPPPK.......",
            ".......KPPPKKPPPK.......",
            "......KBBBBKKBBBBK......"],
- 'liftL': [".......KPPPKKPPPK.......",
-           "......KBBBBKKPPPK.......",
-           "............KBBBBK......"],
- 'liftR': [".......KPPPKKPPPK.......",
-           ".......KPPPKKBBBBK......",
-           "......KBBBBK............"],
 }
 for v in LEGS.values():
     assert all(len(r) == 24 for r in v)
@@ -99,16 +97,80 @@ def grid(body_down=0, legs='stand', blink=False, wave=None):
             g[y + d][x] = c
     return g
 
+# Side view, facing right. The body is 20 rows; the legs fill the rows below it.
+SIDE_BODY = [
+ "........................",
+ "......KKKKKKKK..........",
+ "....KKHHHHHHHHKK........",
+ "...KHHHhhHHHHHHHK.......",
+ "..KHHHhHHHHHHHHHHK......",
+ "..KHHHHHHHHHHHHHHK......",
+ "..KHHHHHHHHHSSSSSK......",
+ "..KHHHHHHHHSSSSSSK......",
+ "..KHHHHHHHSSGGGGGGK.....",
+ "..KHHHSSGGGGGLLKLGK.....",
+ "..KHHHSsSSSSGGGGGGSK....",
+ "...KHHSSSSSSSSSSSSK.....",
+ "...KHSSSSSSSSSSKKK......",
+ "....KSSSSSSSSSSSSK......",
+ ".....KKssSSSSSKKK.......",
+ "....KttTTTTTTTK.........",
+ "....KtTTTTTTTTCK........",
+ ".....KTTTTTTTTCK........",
+ ".....KTTTTTTTTTK........",
+ ".....KtttttttttK........",
+]
+# Contact poses sit one pixel lower than passing poses, which gives the walk its bob.
+SIDE_LEGS = {
+ 'near_forward': ["....KpppPPPPPPK.........",
+                  "...KpppK..KPPPPK........",
+                  "..KwwwK....KWWWWK......."],
+ 'near_back':    ["....KPPPPPppppK.........",
+                  "...KPPPK..KppppK........",
+                  "..KWWWK....KwwwwK......."],
+ 'near_support': [".....KPPPPPPPPK.........",
+                  "......KPPPPpppK.........",
+                  "....KwKPPPKKKK..........",
+                  "....KKKWWWWK............"],
+ 'far_support':  [".....KPPPPPPPPK.........",
+                  "......KppPPPPPK.........",
+                  "....KWKpppKKKK..........",
+                  "....KKKwwwwK............"],
+}
+# Near arm, as (y, x0, pixels) overlays on the undropped body.
+SIDE_ARMS = {
+ 'down':    [(15, 8, "ttt"), (16, 8, "ttt"), (17, 8, "ttt"), (18, 8, "SSS"), (19, 8, "SSS")],
+ 'forward': [(15, 8, "ttt"), (16, 9, "ttt"), (17, 10, "ttttK"), (18, 12, "ttSSK"), (19, 13, "KSSK"), (20, 14, "KK")],
+ 'back':    [(15, 8, "ttt"), (16, 6, "tttt"), (17, 3, "Ktttt"), (18, 2, "KSStt"), (19, 2, "KSSK"), (20, 3, "KK")],
+}
+assert all(len(r) == 24 for r in SIDE_BODY + sum(SIDE_LEGS.values(), []))
+
+def side_grid(legs, arm):
+    leg_rows = SIDE_LEGS[legs]
+    drop = 24 - len(leg_rows) - len(SIDE_BODY)
+    blank = ["." * 24] * drop
+    g = [list(row) for row in blank + SIDE_BODY + leg_rows]
+    for y, x0, px in SIDE_ARMS[arm]:
+        g[y + drop][x0:x0 + len(px)] = px
+    assert all(len(row) == 24 for row in g)
+    return g
+
+def pale_shoes(g):
+    return [['W' if c == 'B' else c for c in row] for row in g]
+
 FRAMES = [
-    # walk: lift, pass (down), lift, pass (down)
-    [grid(0, 'liftL'), grid(1, 'stand'), grid(0, 'liftR'), grid(1, 'stand')],
+    # side walk: each arm swings against the leg on its own side
+    [side_grid('near_forward', 'back'), side_grid('near_support', 'down'),
+     side_grid('near_back', 'forward'), side_grid('far_support', 'down')],
     # idle: stand, breathe, stand, blink
     [grid(0), grid(1), grid(0), grid(0, blink=True)],
     # wave
     [grid(0, wave=1), grid(0, wave=2), grid(0, wave=1), grid(0, wave=2)],
+    # hero wave: turns to face the visitor, keeping the side view's pale shoes
+    [pale_shoes(grid(0, wave=1)), pale_shoes(grid(0, wave=2))] * 2,
 ]
 
-sheet = Image.new("RGBA", (24 * 4, 24 * 3), (0, 0, 0, 0))
+sheet = Image.new("RGBA", (24 * 4, 24 * len(FRAMES)), (0, 0, 0, 0))
 for r, row in enumerate(FRAMES):
     for f, g in enumerate(row):
         for y in range(24):
