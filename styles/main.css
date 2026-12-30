@@ -474,6 +474,15 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
     letter-spacing: 1px;
 }
 .build__link:hover { text-decoration: underline; }
+.build__links { /* a card with more than one link: one shared line above them */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin: auto 6px 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+}
+.build__links .build__link { margin: 0; padding-top: 0; border-top: 0; }
 .more { text-align: center; margin: 48px 0 0; }
 
 /* ---------- Skills ---------- */
